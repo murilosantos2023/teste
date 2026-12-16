@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parabéns, 18 anos! 🎉</title>
+<meta name="claude:search" content="Site de aniversário romântico em português para comemorar os 18 anos de uma namorada em 19 de dezembro. Tem contagem regressiva, balões flutuantes, confetes, bolo com velas para soprar e uma carta de homenagem. Visual rosa e dourado, parecido com um cartão de parabéns animado.">
+<style>
+:root{--bg1:#ffe3ef;--bg2:#ffd0e4;--tx:#4a1a35;--card:rgba(255,255,255,.75);--ac:#e0357f;--gold:#d99a1e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0f26;--bg2:#4a1840;--tx:#ffe9f3;--card:rgba(255,255,255,.08);--ac:#ff6fae;--gold:#ffd166;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a0f26;--bg2:#4a1840;--tx:#ffe9f3;--card:rgba(255,255,255,.08);--ac:#ff6fae;--gold:#ffd166;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--tx);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden;text-align:center}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#balloons{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.b{position:absolute;bottom:-120px;width:46px;height:58px;border-radius:50% 50% 48% 48%;opacity:.85;animation:up linear infinite}
+.b::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:50px;background:var(--tx);opacity:.35}
+@keyframes up{to{transform:translateY(-120vh) rotate(8deg)}}
+section{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:48px 20px}
+h1{font-size:clamp(2rem,8vw,3.4rem);margin:.2em 0;color:var(--ac);text-shadow:0 2px 0 rgba(255,255,255,.3)}
+.sub{font-size:1.1rem;opacity:.85}
+.big{font-size:clamp(6rem,30vw,11rem);font-weight:bold;line-height:1;margin:0;background:linear-gradient(90deg,var(--ac),var(--gold),var(--ac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.card{background:var(--card);backdrop-filter:blur(8px);border-radius:20px;padding:24px;margin:20px 0;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cd div{min-width:68px;padding:12px 8px;border-radius:14px;background:var(--card)}
+.cd b{display:block;font-size:1.9rem;color:var(--ac)}
+.cd small{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+button{font:inherit;font-size:1.05rem;border:0;border-radius:999px;padding:14px 28px;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(224,53,127,.4);transition:transform .15s}
+button:hover{transform:scale(1.06)}button:active{transform:scale(.96)}
+.cake{display:block;width:200px;max-width:70%;margin:10px auto 18px}
+#blow{display:block;margin:0 auto}
+.flame{transform-origin:center bottom;animation:fl .4s ease-in-out infinite alternate;transition:opacity .4s}
+.off .flame{opacity:0;animation:none}
+@keyframes fl{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.15,1.25) rotate(3deg)}}
+#wish{max-height:0;overflow:hidden;opacity:0;transition:all .8s}
+#wish.show{max-height:700px;opacity:1}
+.letter{font-size:1.1rem;line-height:1.7;text-align:left}
+.rev{opacity:0;transform:translateY(30px);transition:all .8s}.rev.in{opacity:1;transform:none}
+.heart{display:inline-block;animation:hb 1.2s infinite}
+@keyframes hb{50%{transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.b,.flame,.heart,.big{animation:none}}
+body.locked{overflow:hidden;height:100%}
+#gate{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:linear-gradient(160deg,var(--bg1),var(--bg2));overflow:auto;transition:opacity .9s,transform .9s}
+#gate.out{opacity:0;transform:scale(1.15);pointer-events:none}
+.gbox{max-width:560px;width:100%}
+.gift{font-size:4.5rem;animation:hb 1.6s infinite}
+#gate h2{font-size:clamp(1.4rem,6vw,2rem);color:var(--ac)}
+#enter{margin-top:14px;font-size:1.3rem;padding:16px 40px;animation:pulse 1.4s infinite}
+#galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:16px}
+.foto{background:#fff;padding:8px 8px 10px;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.2);transform:rotate(var(--r,0deg));transition:transform .25s;cursor:pointer;color:#4a1a35}
+.foto:hover{transform:rotate(0) scale(1.05)}
+.foto img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:3px}
+.foto span{display:block;margin-top:6px;font-size:.85rem}
+.vazio{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:rgba(224,53,127,.12);border-radius:3px;font-size:2rem}
+#lightbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:20px}
+#lightbox[hidden]{display:none}
+#lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+#party{margin-top:70px}
+#momentos{padding-top:16px}
+.off .flame{opacity:0;animation:none}
+.spark{fill:#ffd54a;animation:spk 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;transition:opacity .3s}
+@keyframes spk{0%{opacity:0;transform:translateY(6px) scale(.4)}50%{opacity:1}100%{opacity:0;transform:translateY(-12px) scale(1.1)}}
+.off .spark{opacity:0;animation:none}
+.smoke{fill:#9a9a9a;opacity:0;transform-box:fill-box;transform-origin:center}
+.off .smoke{animation:smk 2.2s ease-out forwards}
+@keyframes smk{0%{opacity:.6;transform:translateY(0) scale(.5)}100%{opacity:0;transform:translateY(-40px) scale(2.2)}}
+@media (prefers-reduced-motion:reduce){.b,.flame,.spark,.heart,.big{animation:none}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+</style>
+</head>
+<body class="locked">
+<canvas id="fx"></canvas>
+<div id="balloons"></div>
+
+<div id="gate">
+  <div class="gbox">
+    <div class="gift">🎁</div>
+    <h2 id="cdt">Falta pouco para o seu grande dia…</h2>
+    <div class="cd" id="cd"></div>
+    <p class="sub" id="gmsg">Tenho uma surpresa esperando por você <span class="heart">💖</span></p>
+    <button id="enter" hidden>✨ Entrar ✨</button>
+  </div>
+</div>
+
+<section>
+  <p class="sub">19 de dezembro</p>
+  <h1 id="titulo">Parabéns, Be!</h1>
+  <p class="big">18</p>
+  <p class="sub">Hoje começa um novo capítulo, e eu quero estar em cada página <span class="heart">💖</span></p>
+  <p><button id="party">🎉 Fazer a festa!</button></p>
+</section>
+
+<section class="rev">
+  <div class="card">
+    <h2>Faça um pedido 🎂</h2>
+    <svg class="cake" id="cake" viewBox="0 0 200 190" aria-label="Bolo com velas">
+      <g id="candles">
+        <g><rect x="60" y="48" width="8" height="34" rx="2" fill="#7ec8ff"/><path class="flame" d="M64 24c7 10 6 18 0 22-6-4-7-12 0-22z" fill="#ffb21e"/></g>
+        <g><rect x="96" y="40" width="8" height="42" rx="2" fill="#ff8fb8"/><path class="flame" d="M100 16c7 10 6 18 0 22-6-4-7-12 0-22z" fill="#ffb21e"/></g>
+        <g><rect x="132" y="48" width="8" height="34" rx="2" fill="#b8f08a"/><path class="flame" d="M136 24c7 10 6 18 0 22-6-4-7-12 0-22z" fill="#ffb21e"/></g>
+      </g>
+      <rect x="30" y="80" width="140" height="40" rx="8" fill="#ff7eb3"/>
+      <path d="M30 96q12 14 24 0t24 0 24 0 24 0 24 0 20 0v-8H30z" fill="#fff"/>
+      <rect x="20" y="118" width="160" height="50" rx="10" fill="#c2185b"/>
+      <path d="M20 134q13 14 27 0t27 0 27 0 27 0 27 0 15 0v-8H20z" fill="#fff"/>
+      <rect x="10" y="166" width="180" height="12" rx="6" fill="#f3d9a4"/>
+      <g class="sparks">
+  <circle class="spark" cx="55" cy="22" r="2" style="animation-delay:0s"/>
+  <circle class="spark" cx="73" cy="16" r="1.6" style="animation-delay:.5s"/>
+  <circle class="spark" cx="64" cy="10" r="1.8" style="animation-delay:.9s"/>
+  <circle class="spark" cx="91" cy="12" r="2" style="animation-delay:.3s"/>
+  <circle class="spark" cx="109" cy="8" r="1.6" style="animation-delay:.7s"/>
+  <circle class="spark" cx="100" cy="2" r="1.8" style="animation-delay:1.1s"/>
+  <circle class="spark" cx="127" cy="22" r="2" style="animation-delay:.6s"/>
+  <circle class="spark" cx="145" cy="16" r="1.6" style="animation-delay:.1s"/>
+  <circle class="spark" cx="136" cy="10" r="1.8" style="animation-delay:1s"/>
+</g>
+<g class="smokes">
+  <circle class="smoke" cx="64" cy="34" r="5"/>
+  <circle class="smoke" cx="100" cy="26" r="5" style="animation-delay:.15s"/>
+  <circle class="smoke" cx="136" cy="34" r="5" style="animation-delay:.3s"/>
+</g>
+    </svg>
+    <button id="blow">💨 Soprar as velinhas</button>
+    <div id="wish"><p style="font-size:1.3rem;color:var(--ac);margin-top:20px">✨ Que todos os seus pedidos se realizem! ✨</p></div>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="card letter">
+    <h2 style="text-align:center">Uma carta para você 💌</h2>
+    <p>Amor, hoje você completa 18 anos, uma data muito especial onde você encerra um longo ciclo e inicia um novo praticamente do zero. Você é a pessoa mais especial que já conheci: sua risada, seu jeito e seu carinho tornam meus dias melhores.</p>
+    <p>Espero que este novo ciclo traga muitas conquistas, aventuras e momentos inesquecíveis, e que eu possa estar ao seu lado em todos eles. Eu te amo, Julia Xavier de Oliveira</p>
+    <p style="text-align:right">Com todo o meu amor,<br><b id="ass">Seu namorado</b> ❤️</p>
+  </div>
+  <p class="sub" style="margin-top: 80px;" >Toque em qualquer lugar da tela para soltar mais confetes 🎊</p>
+</section>
+
+<section class="rev" id="momentos">
+  <div class="card">
+    <h2>Nossos momentos 📸</h2>
+    <div id="galeria"></div>
+  </div>
+</section>
+
+<div id="lightbox" hidden><img alt=""></div>
+
+<script>
+// ✏️ Personalize aqui:
+var NOME = "";            // ex.: "Maria"
+var ASSINATURA = "Murilo";
+var ANO = 2026, MES = 11, DIA = 15; // mês: 0 = jan ... 11 = dez
+var FOTOS = [
+  // { src: "data:image/jpeg;base64,...", legenda: "Nosso primeiro encontro" },
+  {src: "img/Primeiroencontro.jpeg", legenda: "Nosso primeiro encontro"},
+  {src: "img/crianca.jpeg", legenda: "Criança linda"},
+  {src: "img/primeiravezcambui.jpg", legenda: "Primeira vez em Cambuí"},
+  {src: "img/Naminhacasa.jpeg", legenda: "Na casa do Namorado"},
+  {src: "img/Praia.jpeg", legenda: "Nós na praia"},
+  {src: "img/Casamento.jpeg", legenda: "No casamento"},
+  {src: "img/ShowBTS.jpeg", legenda: "No Show do BTS"},
+  {src: "img/Diadosnamorados.jpeg", legenda: "Dia dos Namorados"},
+  {src: "img/Esplêndida.jpg", legenda: "Esplêndida"},
+];
+
+(function(){
+  if(NOME) document.getElementById('titulo').textContent = "Parabéns, " + NOME + "!";
+  document.getElementById('ass').textContent = ASSINATURA;
+
+  // Balões
+  var cores=["#ff6fae","#ffd166","#7ec8ff","#b28dff","#7ee0a8","#ff9966"], bl=document.getElementById('balloons');
+  for(var i=0;i<14;i++){
+    var d=document.createElement('div');d.className='b';
+    d.style.left=(Math.random()*95)+'%';
+    d.style.background=cores[i%cores.length];
+    d.style.animationDuration=(10+Math.random()*10)+'s';
+    d.style.animationDelay=(-Math.random()*15)+'s';
+    var s=.7+Math.random()*.8;d.style.width=46*s+'px';d.style.height=58*s+'px';
+    bl.appendChild(d);
+  }
+
+  // Confete
+  var cv=document.getElementById('fx'),cx=cv.getContext('2d'),P=[],run=false;
+  function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+  function burst(x,y,n){
+    for(var i=0;i<n;i++){
+      var a=Math.random()*Math.PI*2,v=4+Math.random()*9;
+      P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:4+Math.random()*5,c:cores[i%cores.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:140+Math.random()*60});
+    }
+    if(!run){run=true;requestAnimationFrame(loop)}
+  }
+  function loop(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    P=P.filter(function(p){return p.life>0&&p.y<cv.height+20});
+    P.forEach(function(p){
+      p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life--;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();
+    });
+    if(P.length)requestAnimationFrame(loop);else run=false;
+  }
+  function rain(){
+    for(var i=0;i<6;i++)setTimeout(function(){burst(Math.random()*cv.width,cv.height*.2*Math.random(),40)},i*250);
+  }
+  document.getElementById('party').onclick=function(e){e.stopPropagation();rain();burst(innerWidth/2,innerHeight/2,120)};
+  document.addEventListener('pointerdown',function(e){burst(e.clientX,e.clientY,50)});
+
+  // Velas
+  var cake=document.getElementById('cake');
+  document.getElementById('blow').onclick=function(e){
+    e.stopPropagation();
+    cake.classList.add('off');
+    document.getElementById('wish').classList.add('show');
+    rain();
+  };
+
+  // Contagem regressiva
+  var alvo=new Date(ANO,MES,DIA,0,0,0), cd=document.getElementById('cd'), t=document.getElementById('cdt');
+  function tick(){
+    var diff=alvo-new Date();
+    if(diff<=0||location.hash==='#teste'){t.textContent="🎂 Chegou o grande dia! 🎂";cd.innerHTML="";document.getElementById('gmsg').textContent="Sua surpresa está pronta…";document.getElementById('enter').hidden=false;return false}
+    var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+    t.textContent="Falta pouco para o seu grande dia…";
+    cd.innerHTML=[[d,"dias"],[h,"horas"],[m,"min"],[s,"seg"]].map(function(x){return "<div><b>"+x[0]+"</b><small>"+x[1]+"</small></div>"}).join("");
+    return true;
+  }
+  if(tick()){var iv=setInterval(function(){if(!tick())clearInterval(iv)},1000)}
+
+  // Galeria de fotos
+  var gal=document.getElementById('galeria'),lb=document.getElementById('lightbox');
+  var lista=FOTOS.length?FOTOS:[1,2,3,4,5,6].map(function(){return null});
+  lista.forEach(function(f,i){
+    var d=document.createElement('div');d.className='foto';d.style.setProperty('--r',((i%2?1:-1)*(1+i%3))+'deg');
+    if(f){var im=document.createElement('img');im.src=f.src;im.alt=f.legenda||'Foto';im.loading='lazy';d.appendChild(im);
+      if(f.legenda){var s=document.createElement('span');s.textContent=f.legenda;d.appendChild(s)}
+      d.onclick=function(e){e.stopPropagation();lb.querySelector('img').src=f.src;lb.hidden=false};
+    }else{d.innerHTML='<div class="vazio">📷</div><span>Sua foto aqui</span>'}
+    gal.appendChild(d);
+  });
+  lb.onclick=function(e){e.stopPropagation();lb.hidden=true};
+
+  // Aparecer ao rolar
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
+  document.querySelectorAll('.rev').forEach(function(el){io.observe(el)});
+  document.getElementById('enter').onclick=function(e){e.stopPropagation();var g=document.getElementById('gate');g.classList.add('out');document.body.classList.remove('locked');window.scrollTo(0,0);setTimeout(function(){g.remove()},950);rain();burst(innerWidth/2,innerHeight/2,150)};
+})();
+
+</script>
+</body>
+</html>
